@@ -37,6 +37,15 @@ if (line.length > 200) {
   throw new Error(`line runs long: ${line.length} characters, limit is 200`);
 }
 
+// The brief also asks for plain words a grandma follows on one read,
+// so keep industry jargon out of the line entirely.
+const jargon = ["engagement", "followers", "sponsored", "content", "brand"];
+for (const word of jargon) {
+  if (line.toLowerCase().includes(word)) {
+    throw new Error(`line uses jargon grandma would not follow: ${word}`);
+  }
+}
+
 const outputPath = "/output/entry.txt";
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, line + "\n", "utf8");
